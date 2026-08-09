@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+/* Class-based dark mode, scoped to elements under a `.dark` ancestor.
+   This does NOT use prefers-color-scheme, so the public marketing site
+   (which never gets the `.dark` class) always renders in its original
+   light design regardless of the visitor's OS/browser theme. Only the
+   admin dashboard opts into dark mode by toggling `.dark` on its shell. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ---- Original Aurélia public-site palette (untouched) ---- */
+  --color-ivory: #FAF8F5;
+  --color-cream: #F5F0EB;
+  --color-sand: #E8DFD5;
+  --color-warm-gray: #B8AFA6;
+  --color-stone: #8C8279;
+  --color-charcoal: #2D2926;
+  --color-deep-charcoal: #1A1714;
+  --color-emerald: #1B4332;
+  --color-emerald-light: #2D6A4F;
+  --color-emerald-lighter: #40916C;
+  --color-gold: #C9A96E;
+  --color-gold-light: #D4BA8A;
+
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Inter', system-ui, sans-serif;
+
+  /* ---- Admin dashboard palette (separate namespace, never used on the public site) ---- */
+  --color-admin-bg: #F7F8FA;
+  --color-admin-bg-dark: #0F1115;
+  --color-admin-surface: #FFFFFF;
+  --color-admin-surface-dark: #171A21;
+  --color-admin-border: #E4E7EC;
+  --color-admin-border-dark: #262B36;
+  --color-admin-text: #101828;
+  --color-admin-text-dark: #E7E9EE;
+  --color-admin-muted: #667085;
+  --color-admin-muted-dark: #8A9099;
+  --color-admin-accent: #1B4332;
+  --color-admin-accent-light: #2D6A4F;
+  --color-admin-danger: #B42318;
+  --color-admin-warning: #B54708;
+  --color-admin-success: #067647;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-sand);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-warm-gray);
+}
+
+/* Animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-in-left {
+  from {
+    opacity: 0;
+    transform: translateX(-40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.6s ease-out forwards;
+}
+
+.animate-slide-in-left {
+  animation: slide-in-left 0.8s ease-out forwards;
+}
+
+.animate-slide-in-right {
+  animation: slide-in-right 0.8s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.6s ease-out forwards;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Stagger delays */
+.delay-100 { animation-delay: 100ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-400 { animation-delay: 400ms; }
+.delay-500 { animation-delay: 500ms; }
+.delay-600 { animation-delay: 600ms; }
+.delay-700 { animation-delay: 700ms; }
+.delay-800 { animation-delay: 800ms; }
+
+/* Initially hidden for scroll animations */
+.scroll-hidden {
+  opacity: 0;
+}
+
+/* Selection color */
+::selection {
+  background: var(--color-emerald);
+  color: white;
+}
+
+/* ---- Admin dashboard base ---- */
+.admin-shell {
+  background: var(--color-admin-bg);
+  color: var(--color-admin-text);
+}
+
+.dark .admin-shell {
+  background: var(--color-admin-bg-dark);
+  color: var(--color-admin-text-dark);
+}
